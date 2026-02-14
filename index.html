@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Pesan Pada Valentine Interaktif 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #ffdde1 0%, #fff0f5 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 20px 50px rgba(255, 120, 160, 0.3);
+            padding: 30px;
+            border: 3px solid white;
+        }
+
+       
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 4px dashed #ffa5b9;
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            color: #c44f6c;
+            text-shadow: 4px 4px 0 #ffd9e2;
+            letter-spacing: 3px;
+        }
+
+        .header h1 span {
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .intro {
+            background: #fff2f7;
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: #a5455e;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            border: 2px solid #ffbfd2;
+            box-shadow: 0 5px 0 #ffa7bd;
+        }
+
+        
+        .form-section {
+            background: #ffeef4;
+            padding: 25px;
+            border-radius: 40px;
+            margin-bottom: 40px;
+            border: 3px solid white;
+            box-shadow: 0 10px 0 #ffb6c9;
+        }
+
+        .form-title {
+            font-size: 1.8rem;
+            color: #b34262;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-title::before {
+            content: "✍️";
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #a53860;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .form-group label::before {
+            content: "💌 ";
+            opacity: 0.8;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 3px solid #ffb7c5;
+            border-radius: 40px;
+            font-size: 1rem;
+            background: white;
+            transition: all 0.2s;
+            outline: none;
+        }
+
+        .form-group textarea {
+            border-radius: 30px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ff6f91;
+            box-shadow: 0 0 0 5px rgba(255, 111, 145, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .btn-submit {
+            background: #ff8aa7;
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            width: 100%;
+            border-bottom: 6px solid #b84c6c;
+            transition: all 0.1s;
+            letter-spacing: 2px;
+        }
+
+        .btn-submit:hover {
+            background: #ff7295;
+            transform: translateY(-2px);
+            border-bottom-width: 8px;
+        }
+
+        .btn-submit:active {
+            transform: translateY(4px);
+            border-bottom-width: 2px;
+        }
+
+        
+        .wall-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .wall-header h2 {
+            font-size: 2.2rem;
+            color: #a53860;
+            text-shadow: 2px 2px 0 #ffcfdd;
+        }
+
+        .message-count {
+            background: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #b34262;
+            border: 2px solid #ffa7bd;
+            font-size: 1.1rem;
+        }
+
+        .wall-of-kindness {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .wall-of-kindness::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .wall-of-kindness::-webkit-scrollbar-track {
+            background: #ffe1e9;
+            border-radius: 20px;
+        }
+
+        .wall-of-kindness::-webkit-scrollbar-thumb {
+            background: #ff8aa7;
+            border-radius: 20px;
+            border: 3px solid #ffe1e9;
+        }
+
+        
+        .message-card {
+            background: white;
+            padding: 25px;
+            border-radius: 35px 20px 35px 20px;
+            border-left: 15px solid #ffb7c5;
+            box-shadow: 0 8px 0 #f9b1c2, 0 10px 20px rgba(255, 130, 160, 0.2);
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-card::before {
+            content: "💝";
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            font-size: 2rem;
+            background: white;
+            padding: 0 10px;
+            border-radius: 30px;
+            transform: rotate(15deg);
+            border: 2px solid #ffb7c5;
+        }
+
+        .to {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #b73e5e;
+            margin-bottom: 12px;
+            padding-left: 15px;
+            border-left: 8px solid #ff90ab;
+        }
+
+        .to::before {
+            content: "📨 Untuk: ";
+            font-weight: 400;
+            color: #d96a88;
+            font-size: 1rem;
+        }
+
+        .message {
+            background: #fff5f9;
+            padding: 15px 20px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            border: 2px dashed #ffb0c2;
+            color: #4d3b41;
+            line-height: 1.6;
+            word-wrap: break-word;
+        }
+
+        .from {
+            text-align: right;
+            font-weight: 600;
+            color: #a14260;
+            font-size: 1.2rem;
+            margin-top: 5px;
+            padding-right: 15px;
+        }
+
+        .from::before {
+            content: "✏️ Dari: ";
+            font-weight: 400;
+            color: #ce6f8b;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            color: #b37386;
+            font-size: 1rem;
+            border-top: 3px dashed #ffb7c5;
+        }
+
+        .footer .hearts {
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+            color: #ff6f91;
+        }
+
+        
+        .empty-message {
+            text-align: center;
+            padding: 60px 20px;
+            background: #fff0f7;
+            border-radius: 50px;
+            color: #b88294;
+            font-size: 1.4rem;
+            border: 3px dashed #ffb7c5;
+        }
+
+        .empty-message p {
+            margin-bottom: 15px;
+        }
+
+        .empty-message span {
+            font-size: 4rem;
+            display: block;
+        }
+
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .wall-header h2 {
+                font-size: 1.8rem;
+            }
+
+            .message-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        
+        <div class="header">
+            <h1>
+                <span>💖</span> Wall of Kindness <span>💖</span>
+            </h1>
+            <div class="intro">
+                <p>Beri Kata-Kata Kalian Di Sini Edisi Valentine!</p>
+                <p style="font-size: 1rem; margin-top: 8px;">Tulis pesan baikmu di sini. Siapa tahu bisa bikin hari seseorang jadi lebih hangat 💌✨</p>
+            </div>
+        </div>
+
+        
+        <div class="form-section">
+            <div class="form-title">
+                Kirim Pesan Kebaikan
+            </div>
+            <div class="form-group">
+                <label>Untuk (Nama/Inisial/Kelas) *</label>
+                <input type="text" id="toInput" placeholder="Contoh: Namanya Siapa Ganteng / Cantik..." maxlength="100">
+            </div>
+            <div class="form-group">
+                <label>Pesan Kebaikanmu *</label>
+                <textarea id="messageInput" placeholder="Tulis pesan hangat, semangat, atau apa pun di sini..." maxlength="500"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Dari (Nama samaran/bebas) *</label>
+                    <input type="text" id="fromInput" placeholder="Contoh: Anonim, Unknown Dan Lainnya..." maxlength="50">
+                </div>
+                <div class="form-group">
+                    <label> </label>
+                    <button class="btn-submit" id="submitBtn">💝 KIRIM PESAN 💝</button>
+                </div>
+            </div>
+            <p style="color: #a14260; font-size: 0.9rem; margin-top: 10px;">*Pesan akan muncul berurutan, siapa cepat dia dapat</p>
+        </div>
+
+        
+        <div class="wall-header">
+            <h2>📬 Pesan yang Masuk</h2>
+            <div class="message-count" id="messageCount">0 Pesan</div>
+        </div>
+
+        <div class="wall-of-kindness" id="wallContainer">
+           
+            <div class="empty-message" id="emptyMessage">
+                <span>💬</span>
+                <p>Belum ada pesan nih...</p>
+                <p style="font-size: 1rem;">Jadilah orang pertama yang menyebarkan kebaikan! 💕</p>
+            </div>
+        </div>
+
+        
+        <div class="footer">
+            <div class="hearts">❤️ 💛 💚</div>
+            <p>Sebarkan kebaikan, karena satu pesan baik bisa berarti banyak untuk seseorang</p>
+            <p style="margin-top: 8px;">✨ Dari kita, untuk kita semua ✨</p>
+        </div>
+    </div>
+
+    <script>
+        
+        const toInput = document.getElementById('toInput');
+        const messageInput = document.getElementById('messageInput');
+        const fromInput = document.getElementById('fromInput');
+        const submitBtn = document.getElementById('submitBtn');
+        const wallContainer = document.getElementById('wallContainer');
+        const emptyMessageDiv = document.getElementById('emptyMessage');
+        const messageCountSpan = document.getElementById('messageCount');
+
+       
+        let messages = [];
+
+        
+        function loadMessages() {
+            const savedMessages = localStorage.getItem('wallKindnessMessages');
+            if (savedMessages) {
+                try {
+                    messages = JSON.parse(savedMessages);
+                    
+                    if (!Array.isArray(messages)) messages = [];
+                } catch (e) {
+                    messages = [];
+                }
+            } else {
+                messages = [];
+            }
+        }
+
+       
+        function saveMessages() {
+            localStorage.setItem('wallKindnessMessages', JSON.stringify(messages));
+        }
+
+        
+        function renderMessages() {
+            
+            const emptyMsg = document.getElementById('emptyMessage');
+            
+            
+            while (wallContainer.children.length > 0) {
+                wallContainer.removeChild(wallContainer.firstChild);
+            }
+
+            
+            if (messages.length === 0) {
+                wallContainer.appendChild(emptyMessageDiv);
+                messageCountSpan.innerText = '0 Pesan';
+                return;
+            }
+
+            
+            for (let i = 0; i < messages.length; i++) {
+                const msg = messages[i];
+                const card = document.createElement('div');
+                card.className = 'message-card';
+                card.innerHTML = `
+                    <div class="to">${escapeHTML(msg.to) || 'Seseorang'}</div>
+                    <div class="message">${escapeHTML(msg.message) || '...'}</div>
+                    <div class="from">${escapeHTML(msg.from) || 'Anonim'}</div>
+                `;
+                wallContainer.appendChild(card);
+            }
+
+            
+            messageCountSpan.innerText = messages.length + ' Pesan';
+        }
+
+        
+        function escapeHTML(str) {
+            if (!str) return '';
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+       
+        function addMessage(to, message, from) {
+            // Validasi sederhana: pastikan tidak kosong
+            if (!to.trim() || !message.trim() || !from.trim()) {
+                alert('Yuk isi dulu semua kolomnya (Untuk, Pesan, dan Dari)! 💌');
+                return false;
+            }
+
+            
+            const newMessage = {
+                to: to.trim(),
+                message: message.trim(),
+                from: from.trim() || 'Anonim',
+                timestamp: new Date().toISOString() 
+            };
+
+            
+            messages.unshift(newMessage);
+
+            
+            saveMessages();
+
+            
+            renderMessages();
+
+            
+            toInput.value = '';
+            messageInput.value = '';
+            fromInput.value = '';
+
+            return true;
+        }
+
+        
+        submitBtn.addEventListener('click', function() {
+            addMessage(toInput.value, messageInput.value, fromInput.value);
+        });
+
+        
+        fromInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addMessage(toInput.value, messageInput.value, fromInput.value);
+            }
+        });
+
+       
+        loadMessages();
+        renderMessages();
+
+    </script>
+</body>
+</html>
